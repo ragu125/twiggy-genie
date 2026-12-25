@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health/ready
+    autoDeploy: false
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATASET_DIR
+        value: /dataset/twiggy_genie_v1
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: twiggy-genie-api
+      - key: JWT_AUDIENCE
+        value: twiggy-genie-clients
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_INPUT_COST_PER_1M_USD
+        value: "0.0"
+      - key: GEMINI_OUTPUT_COST_PER_1M_USD
+        value: "0.0"
+      - key: ENABLE_EVAL_TOKEN_ENDPOINT
+        value: "true"
+      - key: ENFORCE_OPEN_HOURS
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MCP_ISSUER_URL
+        sync: false
+      - key: MCP_RESOURCE_SERVER_URL
+        sync: false
+      - key: MCP_SERVER_URL
+        sync: false
+      - key: MCP_ALLOWED_HOSTS
+        sync: false
+      - key: MCP_RATE_LIMIT_PER_MINUTE
+        value: "180"
+      - key: AUTH_RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: CHAT_RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: EVAL_RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: SSE_HEARTBEAT_SECONDS
+        value: "15.0"
+      - key: SSE_MAX_STREAM_SECONDS
+        value: "300.0"
