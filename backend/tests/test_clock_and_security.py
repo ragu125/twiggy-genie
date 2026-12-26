@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 
 from app.core.clock import FixedClock, IST, is_restaurant_orderable, is_within_open_hours
-from app.core.config import Settings, normalize_database_url
+from app.core.config import DEFAULT_DEV_JWT_SECRET, Settings, normalize_database_url
 from app.core.logging import REDACTED, redact_value
 
 
@@ -21,7 +21,21 @@ def test_normalize_database_url_for_neon_and_supabase():
 
 def test_production_rejects_default_jwt_secret():
     with pytest.raises(ValueError, match="JWT_SECRET"):
-        Settings(_env_file=None, environment="production")
+        Settings(
+            _env_file=None,
+            environment="production",
+            jwt_secret=DEFAULT_DEV_JWT_SECRET,
+            database_url="postgresql+psycopg://u:p@db.example.com:5432/twiggy",
+            enforce_open_hours=True,
+        )
+    with pytest.raises(ValueError, match="JWT_SECRET"):
+        Settings(
+            _env_file=None,
+            environment="production",
+            jwt_secret="too-short",
+            database_url="postgresql+psycopg://u:p@db.example.com:5432/twiggy",
+            enforce_open_hours=True,
+        )
 
 
 def test_standard_and_overnight_open_hours_ist():
