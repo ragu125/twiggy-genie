@@ -14,7 +14,7 @@ import type {
   User,
 } from '../types/api';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '';
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || '').replace(/\/+$/, '');
 
 export class ApiError extends Error {
   code: string;
